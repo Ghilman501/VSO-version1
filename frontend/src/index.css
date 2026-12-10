@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 330 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 14 100% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 90%;
+    --input: 0 0% 96%;
+    --ring: 330 100% 50%;
+    --radius: 1rem;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #FFFFFF;
+  color: #111111;
+}
+
+code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* === FLUID GRADIENT BACKGROUND === */
+.fluid-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, #FF1A8C 0%, transparent 60%),
+    radial-gradient(ellipse 70% 80% at 80% 20%, #FF2E63 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 70% 80%, #FF4500 0%, transparent 55%),
+    radial-gradient(ellipse 60% 80% at 10% 90%, #FFB088 0%, transparent 50%),
+    linear-gradient(135deg, #FF1A8C 0%, #FF2E63 35%, #FF4500 70%, #FF6A2C 100%);
+  background-size: 200% 200%;
+  animation: gradient-flow 18s ease infinite;
+}
+
+@keyframes gradient-flow {
+  0%, 100% { background-position: 0% 0%; }
+  25% { background-position: 50% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 0%; }
+}
+
+.fluid-gradient-static {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, #FF1A8C 0%, transparent 60%),
+    radial-gradient(ellipse 70% 80% at 80% 20%, #FF2E63 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 70% 80%, #FF4500 0%, transparent 55%),
+    radial-gradient(ellipse 60% 80% at 10% 90%, #FFB088 0%, transparent 50%),
+    linear-gradient(135deg, #FF1A8C 0%, #FF2E63 35%, #FF4500 70%, #FF6A2C 100%);
+}
+
+/* === CUSTOM SCROLLBAR === */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f5f5f5; }
+::-webkit-scrollbar-thumb { background: #FF2E63; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #FF4500; }
+
+/* === Dark workspace scrollbar === */
+.dark-workspace ::-webkit-scrollbar-track { background: #1A1A1A; }
+.dark-workspace ::-webkit-scrollbar-thumb { background: #404040; }
+.dark-workspace ::-webkit-scrollbar-thumb:hover { background: #FF2E63; }
+
+/* === Italic display accent (like Kapwing's "anything") === */
+.display-italic {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* === Pill button hover lift === */
+.pill-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pill-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}

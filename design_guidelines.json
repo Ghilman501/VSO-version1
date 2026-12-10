@@ -1,0 +1,122 @@
+{
+  "theme_and_archetype": {
+    "theme": "dark",
+    "archetype_id": 7,
+    "archetype_name": "Electric & Neon",
+    "reasoning": "User explicitly requested a sleek dark-mode aesthetic (#121212) with a neon accent palette (Neon Cyan, Bright Magenta, Lime Green) for a high-altitude video analytics FYP. This perfectly aligns with the Electric & Neon archetype for futuristic, technical command centers."
+  },
+  "typography": {
+    "rules": "Avoid generic sans (Inter/Roboto) for headings. Use technical typography suitable for an engineering FYP dashboard. Rely on mono fonts for telemetry data.",
+    "fonts": {
+      "heading": "Chivo",
+      "body": "IBM Plex Sans",
+      "mono": "JetBrains Mono"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight font-bold",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-semibold",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "body": "text-base leading-relaxed",
+      "telemetry_labels": "text-xs tracking-[0.2em] uppercase font-mono text-cyan-400"
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#121212",
+      "surface": "#1A1A1A",
+      "modal_overlay": "rgba(0, 0, 0, 0.7)"
+    },
+    "primary": {
+      "gradient": "bg-gradient-to-r from-[#FF00FF] to-[#00FFFF]",
+      "cyan": "#00FFFF",
+      "magenta": "#FF00FF"
+    },
+    "accents": {
+      "bounding_box": "#39FF14",
+      "border_glow": "shadow-[0_0_15px_rgba(0,255,255,0.4)]"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#A0AEC0",
+      "neon_highlight": "text-transparent bg-clip-text bg-gradient-to-r from-[#FF00FF] to-[#00FFFF]"
+    }
+  },
+  "layout_and_spacing": {
+    "grid_system": "Use 'Control Room' dense bento grid for the Dashboard (Screen 2). Generous padding (p-12 to p-24) for Landing Pages (Screen 1 & 4).",
+    "corners": "Use sharp edges or subtle roundness (rounded-md max) for dashboard widgets to maintain technical feel. Landing page CTAs and inputs use rounded-full.",
+    "borders": "1px solid border-border/40 on dashboard panels. Modals get glowing cyan borders."
+  },
+  "components": {
+    "buttons": {
+      "primary": "rounded-full bg-gradient-to-r from-[#FF00FF] to-[#00FFFF] text-white font-bold hover:brightness-125 transition-all shadow-lg shadow-fuchsia-500/20",
+      "secondary_execute": "rounded-full bg-black text-white hover:bg-gray-900 transition-colors flex items-center justify-center p-3"
+    },
+    "inputs": {
+      "ai_prompt": "w-full bg-white text-black placeholder-gray-500 rounded-2xl p-6 text-lg shadow-xl outline-none focus:ring-4 focus:ring-cyan-500/50"
+    },
+    "modals": {
+      "telemetry_card": "backdrop-blur-2xl bg-[#121212]/80 border border-[#00FFFF] shadow-[0_0_30px_rgba(0,255,255,0.15)] rounded-xl p-8"
+    },
+    "charts": {
+      "library": "recharts",
+      "styling": "Use transparent backgrounds, neon cyan and magenta strokes/bars, remove axis grids or use very faint white/10 dashed lines."
+    },
+    "video_player": {
+      "container": "relative w-full rounded-lg overflow-hidden border border-white/10 bg-black",
+      "overlay_elements": "absolute bounding boxes in Lime Green (#39FF14) with backdrop-blur text tags for confidence scores."
+    }
+  },
+  "icons": {
+    "library": "@phosphor-icons/react",
+    "installation": "yarn add @phosphor-icons/react",
+    "usage": "Use Phosphor icons with 'duotone' or 'regular' weight for the dense dashboard sidebars."
+  },
+  "testing": {
+    "rules": "All interactive elements MUST include data-testid attributes (kebab-case, role-based).",
+    "examples": [
+      "data-testid='upload-video-button'",
+      "data-testid='toggle-kalman-filter'",
+      "data-testid='ai-execute-query-button'"
+    ]
+  },
+  "media_assets": {
+    "hero_video_placeholder": {
+      "url": "https://images.pexels.com/photos/24244227/pexels-photo-24244227.jpeg",
+      "description": "Aerial drone landscape used as the CanSat video placeholder in Screen 1 and Screen 2.",
+      "placement": "Main video player background."
+    },
+    "ai_canvas_background": {
+      "url": "https://images.unsplash.com/photo-1654198340681-a2e0fc449f1b",
+      "description": "Abstract fluid dark neon magenta and blue swirl.",
+      "placement": "Hero card wrapper background for Screen 4 AI Prompt section."
+    }
+  },
+  "screen_instructions": {
+    "screen_1_landing": {
+      "header": "Dark background (#121212). Sign In / Login buttons on the top right.",
+      "hero": "H1: 'Video Analytics Platform'. Subtitle: 'AI video stabilization and multi-object tracking for CanSat and aerial telemetry'.",
+      "cta": "Prominent pill-shaped gradient button 'Upload Mission Video / Connect Live Stream >'.",
+      "preview": "Centered video preview container with the aerial drone image, overlaid with crosshairs and a dummy tracking box.",
+      "footer": "Simple dark footer with 'About Us' links."
+    },
+    "screen_2_dashboard": {
+      "layout": "Full screen desktop web app dashboard. Dark charcoal/black (#121212).",
+      "header": "Project metadata ('CanSat_Video1.mp4', 'Processing (30 FPS)') on left, 'Export Processed Data' button on right.",
+      "sidebar": "Left side. Icon-based modules: Data Stream, AI Model (YOLOv8), Stabilization Engine, Object Tracking, Telemetry Logs, Analytics, Anchors, and System Export.",
+      "main_workspace": "Center. Large video player using aerial image. Active Lime Green bounding box: 'Target [ID_01] - Conf: 94%'. Faint trailing grid for stabilization path.",
+      "controls_panel": "Right side. Split into 'Stabilization Algorithm' (Kalman Filter toggle, Optical Flow toggle, Digital Image Stabilization strength slider) and 'Object Detection (YOLOv8)' (Confidence threshold slider, IoU threshold slider, 'object = Person' toggle/select)."
+    }
+  },
+  "screen_3_modal": {
+    "behavior": "Screen 2 visible but heavily dimmed in the background.",
+    "modal_card": "Center aligned. Dark translucent frosted-glass background with a glowing neon cyan border.",
+    "content": "H2: 'Flight Telemetry & Model Performance'.",
+    "visualizations": "Recharts Line Chart showing 'Frame Jitter/Displacement (px) Before vs. After Stabilization'. Recharts Bar Chart showing 'YOLOv8 Class Detection Count'.",
+    "side_panels": "Raw numeric telemetry fields grid: Altitude (m), Velocity (m/s), Roll/Pitch/Yaw degrees, and Frame Drop Rate."
+  },
+  "screen_4_ai_prompt": {
+    "layout": "Dark background containing a massive hero card section wrapped in a vibrant, fluid magenta-to-blue gradient canvas (use ai_canvas_background image).",
+    "text": "Bold white text 'Query Your Mission Footage with AI'. Word 'AI' uses neon glowing font. Subtext explains extracting specific event clips using natural language.",
+    "input_component": "Large, centered white input box with rounded corners. Inside, show placeholder text 'Extract all clips where object tracking confidence drops below 80% during peak altitude', a file attachment icon button labeled 'Attach Log File', and a solid black circular 'Execute Query' arrow button in the bottom right corner."
+  }
+}
