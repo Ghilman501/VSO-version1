@@ -596,7 +596,7 @@ VSO is a final-year engineering project that turns raw aerial footage from CanSa
               </div>
               <DialogTitle className="text-white text-4xl sm:text-5xl font-black tracking-tight leading-tight">
                 {authMode === 'login' ? 'Sign In to' : 'Join'}{' '}
-                <span className="display-italic">LTOUS</span>
+                <span className="display-italic">VSO</span>
               </DialogTitle>
               <DialogDescription className="text-white/90 text-sm sm:text-base mt-3">
                 {authMode === 'login'

@@ -11,7 +11,7 @@ def run_ltous_pipeline(
     iou_threshold: float = 0.5,
 ) -> Dict[str, Any]:
     """
-    LTOUS Video Analytics Pipeline:
+    VSO Video Analytics Pipeline:
       1. OpenCV video stabilization (Kalman Filter / Optical Flow / DIS)
       2. YOLOv8 object detection (confidence_threshold, iou_threshold)
       3. BoT-SORT multi-object tracking

@@ -30,7 +30,7 @@ load_dotenv()
 
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="LTOUS Video Analytics API", version="1.1.0")
+app = FastAPI(title="VSO Video Analytics API", version="1.1.0")
 
 # Comma-separated CORS origins (e.g. "http://localhost:3000,http://localhost:5173")
 raw_origins = os.getenv("FRONTEND_ORIGIN", "http://localhost:3000,http://localhost:5173")
@@ -194,7 +194,7 @@ async def process_pipeline(
 ):
     """
     Validate uploaded video & parameters, enforce 5-video Free Trial quota,
-    atomically increment videos_used after validation succeeds, and run LTOUS pipeline.
+    atomically increment videos_used after validation succeeds, and run VSO pipeline.
     """
     # 1. Pre-check quota before saving/processing
     if current_user.plan_type != "pro" and current_user.videos_used >= current_user.free_video_limit:
@@ -270,7 +270,7 @@ async def process_pipeline(
             )
         db.refresh(current_user)
 
-    # 4. Run LTOUS pipeline (OpenCV stabilization + YOLOv8 + BoT-SORT)
+    # 4. Run VSO pipeline (OpenCV stabilization + YOLOv8 + BoT-SORT)
     pipeline_result = run_ltous_pipeline(
         video_path=saved_path,
         algorithm=algorithm,
